@@ -15,8 +15,13 @@
   .nav-in nav a{margin-right:28px;color:#333} .nav-in nav a:hover{color:#000}
   main{padding:0 32px 96px}
   .hero{padding:104px 0 56px}
+  .intro{font-size:19px;line-height:1.5;color:#333;margin:20px 0 0;max-width:46ch}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:48px 32px}
+  .card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#eef}
+  .card .title{margin-top:18px}
+  .hero.sub{padding-top:56px}
   .eyebrow{font-size:17px;color:var(--muted);margin:0 0 14px}
-  .hero h1{font-size:52px;line-height:1.05;letter-spacing:-.02em;font-weight:500;margin:0}
+  .hero h1{font-size:52px;line-height:1.05;letter-spacing:-.02em;font-weight:500;margin:0 0 0 -.04em}
   .row{display:grid;grid-template-columns:317px 1fr;padding:32px 0 34px;border-bottom:1px solid var(--line)}
   .date{font-size:15px;color:var(--muted);padding-top:4px}
   .title{font-size:19px;line-height:1.35;letter-spacing:-.005em;font-weight:500;max-width:46ch}
@@ -37,18 +42,42 @@
   @media (max-width:760px){
     .nav-in{padding:14px 20px;gap:20px}.brand{font-size:16px}.nav-in nav a{margin-right:18px}
     main,footer{padding-left:20px;padding-right:20px}
-    .hero{padding:44px 0 18px}.eyebrow{font-size:15px;margin-bottom:8px}.hero h1{font-size:32px;line-height:1.12}
+    .hero{padding:44px 0 18px}.hero.sub{padding-top:28px}.cards{grid-template-columns:1fr;gap:36px}.intro{font-size:17px;margin-top:12px}.eyebrow{font-size:15px;margin-bottom:8px}.hero h1{font-size:32px;line-height:1.12}
     .row{grid-template-columns:1fr;gap:6px;padding:24px 0 26px}
     .date{font-size:13px;padding-top:0}.title{font-size:18px;line-height:1.35}
     .src{gap:10px;margin-top:14px}
-    .src .s{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
-    .src .s:hover{text-decoration:none;border-color:#000}
+    .src{gap:18px}.src .s{display:inline-block;padding:6px 0;font-size:14px}
   }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "The Novikov conjecture for all groups",
+      "name": "The Novikov conjecture for all groups",
+      "author": {
+        "@type": "Person",
+        "name": "Qiyuan Gu",
+        "sameAs": "https://orcid.org/0009-0008-8229-3818"
+      },
+      "datePublished": "2026-12-18T13:23:38-06:00",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Hexagon",
+          "value": "2612.04025"
+        }
+      ],
+      "url": "https://hexagonmath.org/2612.04025",
+      "sameAs": [
+        "https://hexagonmath.org/2612.04025",
+        "https://github.com/FireflySentinel/novikov-conjecture"
+      ],
+      "abstract": "We prove Novikov's conjecture on the homotopy invariance of higher signatures for every discrete group. For a countable discrete group $G$, assembly over the family of finite subgroups followed by extension of scalars computes the rational projective $L$-theory of the complex Banach algebra $\\ell^1G$. In the torsion-free case this gives the two-periodic rational homology of $BG$. We transfer a Hermitian form to a self-adjoint almost idempotent of small propagation by applying the same sequence of group increments in opposite orders on two paths. A polynomial isometric embedding gives a projection $E$. In each term of the expansion of $E-E_0$, where $E_0$ is a fixed scalar projection, both terminal paths are independent of the initial paths. This allows us to discretize the entire path of projections. At the flat connection the Witt class of the corrected projection relative to $E_0$ is twice the original class.",
+      "isAccessibleForFree": true
+    },
     {
       "@type": "ScholarlyArticle",
       "headline": "The Riemann hypothesis, the orthogonality conjectures and the degree conjecture fail in the Selberg class",
@@ -82,77 +111,27 @@
     },
     {
       "@type": "ScholarlyArticle",
-      "headline": "The Novikov conjecture for all groups",
-      "name": "The Novikov conjecture for all groups",
-      "author": {
-        "@type": "Person",
-        "name": "Qiyuan Gu",
-        "sameAs": "https://orcid.org/0009-0008-8229-3818"
-      },
-      "datePublished": "2026-12-18T13:23:38-06:00",
+      "headline": "Neither simpliciality nor mutation connectivity: conjectures of Las Vergnas and Cordovil–Las Vergnas fail",
+      "name": "Neither simpliciality nor mutation connectivity: conjectures of Las Vergnas and Cordovil–Las Vergnas fail",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Qiyuan Gu",
+          "sameAs": "https://orcid.org/0009-0008-8229-3818"
+        },
+        {
+          "@type": "Person",
+          "name": "Kolja Knauer"
+        }
+      ],
       "identifier": [
         {
           "@type": "PropertyValue",
-          "propertyID": "Hexagon",
-          "value": "2612.04025"
+          "propertyID": "arXiv",
+          "value": "2609.15850"
         }
       ],
-      "url": "https://hexagonmath.org/2612.04025",
-      "sameAs": [
-        "https://hexagonmath.org/2612.04025",
-        "https://github.com/FireflySentinel/novikov-conjecture"
-      ],
-      "abstract": "We prove Novikov's conjecture on the homotopy invariance of higher signatures for every discrete group. For a countable discrete group $G$, assembly over the family of finite subgroups followed by extension of scalars computes the rational projective $L$-theory of the complex Banach algebra $\\ell^1G$. In the torsion-free case this gives the two-periodic rational homology of $BG$. We transfer a Hermitian form to a self-adjoint almost idempotent of small propagation by applying the same sequence of group increments in opposite orders on two paths. A polynomial isometric embedding gives a projection $E$. In each term of the expansion of $E-E_0$, where $E_0$ is a fixed scalar projection, both terminal paths are independent of the initial paths. This allows us to discretize the entire path of projections. At the flat connection the Witt class of the corrected projection relative to $E_0$ is twice the original class.",
-      "isAccessibleForFree": true
-    },
-    {
-      "@type": "ScholarlyArticle",
-      "headline": "Almost-linear upper bounds for halving lines and planar k-sets",
-      "name": "Almost-linear upper bounds for halving lines and planar k-sets",
-      "author": {
-        "@type": "Person",
-        "name": "Qiyuan Gu",
-        "sameAs": "https://orcid.org/0009-0008-8229-3818"
-      },
-      "datePublished": "2026-12-14T21:30:54-06:00",
-      "identifier": [
-        {
-          "@type": "PropertyValue",
-          "propertyID": "Hexagon",
-          "value": "2612.02442"
-        }
-      ],
-      "url": "https://hexagonmath.org/2612.02442",
-      "sameAs": [
-        "https://hexagonmath.org/2612.02442",
-        "https://github.com/FireflySentinel/halving-lines"
-      ],
-      "abstract": "For even $n$, we prove that $n$ points in general position in the plane determine at most $n^{1+o(1)}$ halving lines. This settles a 1973 conjecture of Erdős, Lovász, Simmons and Straus. More generally, for every $\\varepsilon>0$, any $n$ points in general position in the plane determine $O_\\varepsilon(nk^\\varepsilon)$ $k$-sets uniformly for $1\\le k\\le n/2$, as conjectured by Mulmuley in the planar case. The proof rests on an estimate for a line that rotates while keeping $k$ points below it: among any $m$ intervals of slopes with pairwise disjoint interiors there is one during which at most $nm^{-1+o(1)}$ points change sides, uniformly in the point set and in $k$.",
-      "isAccessibleForFree": true
-    },
-    {
-      "@type": "ScholarlyArticle",
-      "headline": "The GW/DT correspondence for primary insertions on smooth projective threefolds",
-      "name": "The GW/DT correspondence for primary insertions on smooth projective threefolds",
-      "author": {
-        "@type": "Person",
-        "name": "Qiyuan Gu",
-        "sameAs": "https://orcid.org/0009-0008-8229-3818"
-      },
-      "datePublished": "2026-12-15T15:35:01-06:00",
-      "identifier": [
-        {
-          "@type": "PropertyValue",
-          "propertyID": "Hexagon",
-          "value": "2612.02543"
-        }
-      ],
-      "url": "https://hexagonmath.org/2612.02543",
-      "sameAs": [
-        "https://hexagonmath.org/2612.02543",
-        "https://github.com/FireflySentinel/mnop-conjecture"
-      ],
-      "abstract": "We prove the Gromov–Witten/Donaldson–Thomas correspondence of Maulik, Nekrasov, Okounkov and Pandharipande for primary insertions on every smooth projective complex threefold. For every nonzero curve class the reduced ideal sheaf series is the Laurent expansion of a rational function of \\(q\\). After normalization the substitution \\(-q=e^{\\mathrm{i}u}\\) gives the Gromov–Witten series. More generally, we prove that the same relation holds between the pushforwards of the virtual classes to the space of one-cycles, as conjectured by Maulik, Oblomkov, Okounkov and Pandharipande. We prove the corresponding statements for stable pairs and, using results of Doan, Ionel, Walpuski and Zinger, the Gopakumar–Vafa form of the stable pair invariants conjectured by Pandharipande and Thomas. The proof has two main steps. We deform the complex structure near the supports of the cycles. For every nonzero curve class, the image of each cohomology class on the cycle space in the Grothendieck group of one-cycles has a representative supported on cycles whose components all have nonnegative first Chern number. We also construct reduced Donaldson–Thomas invariants for compactly supported classes on spaces of cycles in open threefolds, by canceling the points away from the curve before virtual integration. These results reduce the correspondence to the anti-diagonal equivariant theory of local curves.",
+      "url": "https://arxiv.org/abs/2609.15850",
       "isAccessibleForFree": true
     }
   ]
@@ -160,40 +139,39 @@
 </script>
 </head>
 <body>
-  <header class="nav"><div class="nav-in"><a class="brand" href="#">Qiyuan (Alex) Gu</a><nav><a href="#math">Math</a><a href="https://github.com/FireflySentinel">GitHub</a></nav></div></header>
+  <header class="nav"><div class="nav-in"><a class="brand" href="/">Qiyuan (Alex) Gu</a><nav><a href="/math/">Mathematics</a><a href="/astronomy/">Astronomy</a></nav></div></header>
   <main>
-    <section class="hero" id="math">
-      <div class="eyebrow">Experiments</div>
-      <h1>AI-assisted formal math experiments</h1>
+    <section class="hero">
+      <h1>Qiyuan (Alex) Gu</h1>
+      <p class="intro">Hi, I'm Alex. I study computer science at UChicago.</p>
+      <div class="src"><a class="s" href="mailto:phoenix1203@uchicago.edu">Email</a><a class="s" href="https://github.com/FireflySentinel">GitHub</a></div>
     </section>
-    <section class="list" id="experiments">
-      <div class="row">
-        <div class="date">Dec 2026</div>
-        <div class="main">
-          <div class="title">The Riemann hypothesis, the orthogonality conjectures and the degree conjecture fail in the Selberg class</div>
-          <div class="by">with Jonas Iskander</div>
-          <div class="src"><a class="s" href="https://hexagonmath.org/2612.02573">Preprint ↗</a><a class="s" href="https://github.com/FireflySentinel/selberg-class-counterexamples/tree/main/lean">Lean ↗</a></div>
-        </div>
+    <section class="hero sub">
+      <h1>Side projects</h1>
+    </section>
+    <section class="cards">
+      <div class="card">
+        <a href="https://hexagonmath.org/2612.04025"><img src="/images/novikov.jpg" alt="Two paths in a hyperbolic tiling" loading="lazy"></a>
+        <div class="title">The Novikov conjecture for all groups</div>
+        <div class="src"><a class="s" href="https://hexagonmath.org/2612.04025">Preprint ↗</a><a class="s" href="https://github.com/FireflySentinel/novikov-conjecture">Lean ↗</a></div>
       </div>
-      <div class="row">
-        <div class="date">Dec 2026</div>
-        <div class="main">
-          <div class="title">The Novikov conjecture for all groups</div>
-          <div class="src"><a class="s" href="https://hexagonmath.org/2612.04025">Preprint ↗</a><a class="s" href="https://github.com/FireflySentinel/novikov-conjecture">Lean ↗</a></div>
-        </div>
+      <div class="card">
+        <a href="https://hexagonmath.org/2612.02573"><img src="/images/selberg.jpg" alt="Field lines around zeros, mirrored across a line" loading="lazy"></a>
+        <div class="title">The Riemann hypothesis fails in the Selberg class</div>
+        <div class="by">with Jonas Iskander</div>
+        <div class="src"><a class="s" href="https://hexagonmath.org/2612.02573">Preprint ↗</a><a class="s" href="https://github.com/FireflySentinel/selberg-class-counterexamples/tree/main/lean">Lean ↗</a></div>
       </div>
+    </section>
+    <section class="hero sub" id="publications">
+      <h1>Publications</h1>
+    </section>
+    <section class="list">
       <div class="row">
-        <div class="date">Dec 2026</div>
+        <div class="date">Sep 2026</div>
         <div class="main">
-          <div class="title">Almost-linear upper bounds for halving lines and planar k-sets</div>
-          <div class="src"><a class="s" href="https://hexagonmath.org/2612.02442">Preprint ↗</a><a class="s" href="https://github.com/FireflySentinel/halving-lines/tree/main/lean">Lean ↗</a></div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="date">Dec 2026</div>
-        <div class="main">
-          <div class="title">The GW/DT correspondence for primary insertions on smooth projective threefolds</div>
-          <div class="src"><a class="s" href="https://hexagonmath.org/2612.02543">Preprint ↗</a></div>
+          <div class="title">Neither simpliciality nor mutation connectivity: conjectures of Las Vergnas and Cordovil–Las Vergnas fail</div>
+          <div class="by">with Kolja Knauer</div>
+          <div class="src"><a class="s" href="https://arxiv.org/abs/2609.15850">arXiv:2609.15850 ↗</a></div>
         </div>
       </div>
     </section>
