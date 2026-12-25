@@ -16,7 +16,7 @@
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px;font-size:13px}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:11px;height:11px;border-radius:2px;display:inline-block}.leg b{font-weight:400;color:var(--text-secondary)}
 .tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:12px;padding:6px 9px;border-radius:5px;opacity:0;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
 table{border-collapse:collapse;font-size:13px;width:100%}td,th{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--grid)}th{color:var(--text-secondary);font-weight:500}td.c{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:nowrap;width:1%;padding-right:28px;line-height:1.45}td{vertical-align:top}
-.about{font-size:13px;line-height:1.7;color:var(--text-secondary);max-width:760px}.hidden{display:none}
+.about{font-size:13px;line-height:1.7;color:var(--text-secondary);max-width:760px}.hidden{display:none}.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--grid);font-size:13px;color:var(--text-secondary);line-height:1.8}.foot a{color:var(--text-primary);text-decoration:none}.foot a:hover{text-decoration:underline}
 </style></head><body><div class="viz-root"><div class="wrap">
 <div class="brand">BB(6) Live Tracker</div><div class="hero"><span class="n" id="hn">&nbsp;</span><span class="t">BB(6) machines are still undecided</span></div>
 
@@ -26,7 +26,7 @@ table{border-collapse:collapse;font-size:13px;width:100%}td,th{text-align:left;p
 <div id="v-plot" class="hidden"><div id="plot"></div></div>
 <div id="v-table" class="hidden"><div id="tbl"></div></div>
 
-</div></div><div class="tip" id="tip"></div>
+<div class="foot"><div>Category from <a href="https://github.com/google-deepmind/cryptids/tree/main/BusyBeaver/BB6/Accelerations" target="_blank" rel="noopener">Google DeepMind ↗</a></div><div>Raw data from <a href="https://wiki.bbchallenge.org/wiki/Holdouts_lists" target="_blank" rel="noopener">mxdys</a></div></div></div></div><div class="tip" id="tip"></div>
 <script>
 let D=null;
 const root=document.querySelector('.viz-root');const cv=n=>getComputedStyle(root).getPropertyValue(n).trim();
