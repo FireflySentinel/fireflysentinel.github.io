@@ -34,7 +34,7 @@ const tip=document.getElementById('tip');const show=(e,h)=>{tip.innerHTML=h;tip.
 const st=x=>x.s===1?'resolved since Nov 29':'undecided';
 const col=x=>x.s===1?cv('--s1'):cv('--empty');
 function draw(){const B=document.getElementById('blocks');B.innerHTML='';
- for(const name of D.order){const ms=D.machines.filter(x=>x.b===name).sort((a,b)=>(b.s===1)-(a.s===1)||a.i-b.i);if(!ms.length)continue;
+ for(const name of D.order){const ms=D.machines.filter(x=>x.b===name);if(!ms.length)continue;
   const p=ms.filter(x=>x.s===1).length,u=ms.length-p;
   const blk=document.createElement('div');blk.className='blk';blk.innerHTML='<h3>'+name+'</h3><div class="c">'+p+'/'+ms.length+'</div>';
   const cells=document.createElement('div');cells.className='cells';
