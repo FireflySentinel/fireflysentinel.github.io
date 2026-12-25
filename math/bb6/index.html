@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BB(6) Live Tracker</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--empty:#e9e9e9;--text-primary:#191919;--text-secondary:#666666;--text-faint:#9a9a9a;--grid:#e6e6e6;--s1:#257de0;--ink:#191919}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;--empty:#2f2f2f;--text-primary:#efefef;--text-secondary:#9c9c9c;--text-faint:#6e6e6e;--grid:#2c2c2c;--s1:#338ced;--ink:#f2f2f2}}
+*{box-sizing:border-box}body{margin:0}
+.viz-root{background:var(--surface-1);color:var(--text-primary);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 32px 80px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:28px}.hero{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.hero .n{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}.hero .t{font-size:20px;color:var(--text-secondary)}
+.chips{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-size:14px;color:var(--text-secondary)}.chips b{color:var(--text-primary);font-weight:600;margin-right:4px}
+.upd{font-size:13px;color:var(--text-secondary);margin-top:8px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--grid);margin:24px 0 22px;font-size:14px}
+.tabs button{background:none;border:0;padding:8px 0;color:var(--text-secondary);cursor:pointer;font:inherit;border-bottom:2px solid transparent;margin-bottom:-1px}.tabs button.on{color:var(--text-primary);font-weight:600;border-color:var(--text-primary)}.tabs .sp{flex:1}
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 36px}
+.blk h3{font-size:14px;font-weight:600;margin:0 0 2px}.blk .c{font-size:12px;color:var(--text-secondary);margin-bottom:8px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,14px);gap:2px}.cells div{width:14px;height:14px;border-radius:2px;background:var(--empty)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px;font-size:13px}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:11px;height:11px;border-radius:2px;display:inline-block}.leg b{font-weight:400;color:var(--text-secondary)}
+.tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:12px;padding:6px 9px;border-radius:5px;opacity:0;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--grid)}th{color:var(--text-secondary);font-weight:500}td.c{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:nowrap;width:1%;padding-right:28px;line-height:1.45}td{vertical-align:top}
+.about{font-size:13px;line-height:1.7;color:var(--text-secondary);max-width:760px}.hidden{display:none}
+</style></head><body><div class="viz-root"><div class="wrap">
+<div class="brand">BB(6) Live Tracker</div><div class="hero"><span class="n" id="hn">&nbsp;</span><span class="t">BB(6) machines are still undecided</span></div>
+
+<div class="upd" id="upd"></div>
+<div class="tabs"><button data-v="grid" class="on">Grid</button><button data-v="plot">Plot</button><button data-v="table">Table</button></div>
+<div id="v-grid"><div class="leg" id="leg"></div><div class="blocks" id="blocks"></div></div>
+<div id="v-plot" class="hidden"><div id="plot"></div></div>
+<div id="v-table" class="hidden"><div id="tbl"></div></div>
+
+</div></div><div class="tip" id="tip"></div>
+<script>
+let D=null;
+const root=document.querySelector('.viz-root');const cv=n=>getComputedStyle(root).getPropertyValue(n).trim();
+const tip=document.getElementById('tip');const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'};const hide=()=>tip.style.opacity=0;
+const st=x=>x.s===1?'resolved since Nov 29':'undecided';
+const col=x=>x.s===1?cv('--s1'):cv('--empty');
+function draw(){const B=document.getElementById('blocks');B.innerHTML='';
+ for(const name of D.order){const ms=D.machines.filter(x=>x.b===name).sort((a,b)=>(b.s===1)-(a.s===1)||a.i-b.i);if(!ms.length)continue;
+  const p=ms.filter(x=>x.s===1).length,u=ms.length-p;
+  const blk=document.createElement('div');blk.className='blk';blk.innerHTML='<h3>'+name+'</h3><div class="c">'+p+'/'+ms.length+'</div>';
+  const cells=document.createElement('div');cells.className='cells';
+  for(const x of ms){const d=document.createElement('div');d.style.background=col(x);d.onmousemove=e=>show(e,x.m+'<br>'+(x.s?'resolved '+x.d:'undecided'));d.onmouseleave=hide;cells.appendChild(d)}
+  blk.appendChild(cells);B.appendChild(blk)}
+ const cnt=f=>D.machines.filter(f).length;
+ document.getElementById('leg').innerHTML=[[cv('--s1'),'Resolved since '+fmtDay(D.listDate),cnt(x=>x.s===1)],[cv('--empty'),'Undecided',cnt(x=>x.s===0)]].map(a=>'<span><i style="background:'+a[0]+'"></i>'+a[1]+' <b>'+a[2]+'</b></span>').join('')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));for(const v of ['grid','plot','table'])document.getElementById('v-'+v).classList.toggle('hidden',v!==b.dataset.v);if(b.dataset.v==='plot'&&!document.querySelector('#plot svg'))plot()});
+const NS='http://www.w3.org/2000/svg';const el=(t,a,p)=>{const x=document.createElementNS(NS,t);for(const k in a)x.setAttribute(k,a[k]);p&&p.appendChild(x);return x};const fmt=n=>n.toLocaleString('en-US');
+function plot(){const host=document.getElementById('plot');const W=Math.min(host.clientWidth||976,976),H=400,m={l:56,r:60,t:16,b:34};const svg=el('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H},host);
+ const pts=D.tl.filter(p=>p.d>='2025-12-30').map(p=>({t:+new Date(p.d),n:p.n,d:p.d}));const dv={t:+new Date(D.derived.d),n:D.derived.n,d:D.derived.d};if(dv.t<=pts[pts.length-1].t)dv.t=pts[pts.length-1].t+864e5;const t0=pts[0].t,t1=dv.t;
+ const mx=Math.max(...pts.map(p=>p.n));const step=Math.pow(10,Math.floor(Math.log10(mx)))/2;const yMax=Math.ceil(mx/step)*step;
+ const X=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),Y=v=>m.t+(1-v/yMax)*(H-m.t-m.b);
+ for(let k=0;k<=4;k++){const g=Math.round(yMax*k/4);el('line',{x1:m.l,x2:W-m.r,y1:Y(g),y2:Y(g),stroke:cv('--grid')},svg);el('text',{x:m.l-10,y:Y(g)+4,'text-anchor':'end','font-size':12,fill:cv('--text-secondary')},svg).textContent=fmt(g)}
+ const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const d0=new Date(t0);let cur=new Date(Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth()+1,1));const span=(t1-t0)/864e5;const every=span>240?2:1;let i=0;
+ while(+cur<t1){if(i%every===0)el('text',{x:X(+cur),y:H-10,'text-anchor':'middle','font-size':12,fill:cv('--text-secondary')},svg).textContent=MN[cur.getUTCMonth()];cur=new Date(Date.UTC(cur.getUTCFullYear(),cur.getUTCMonth()+1,1));i++}
+ el('path',{d:pts.map((p,i)=>(i?'L':'M')+X(p.t)+' '+Y(p.n)).join(''),fill:'none',stroke:cv('--s1'),'stroke-width':2,'stroke-linejoin':'round'},svg);
+ const last=pts[pts.length-1];el('path',{d:'M'+X(last.t)+' '+Y(last.n)+'L'+X(dv.t)+' '+Y(dv.n),fill:'none',stroke:cv('--s1'),'stroke-width':2,'stroke-dasharray':'5 4'},svg);
+ for(const p of pts)el('circle',{cx:X(p.t),cy:Y(p.n),r:4,fill:cv('--s1'),stroke:cv('--surface-1'),'stroke-width':2},svg);
+ el('circle',{cx:X(dv.t),cy:Y(dv.n),r:4.5,fill:cv('--surface-1'),stroke:cv('--s1'),'stroke-width':2},svg);el('text',{x:X(dv.t)+10,y:Y(dv.n)+4,'font-size':13,'font-weight':600,fill:cv('--text-primary')},svg).textContent=fmt(dv.n);
+ el('text',{x:X(pts[0].t)+8,y:Y(pts[0].n)-10,'font-size':12,fill:cv('--text-secondary')},svg).textContent=fmt(pts[0].n);
+ const cross=el('line',{y1:m.t,y2:H-m.b,stroke:cv('--text-faint'),opacity:0},svg);const all=pts.concat([dv]);const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+ hit.onmousemove=e=>{const r=svg.getBoundingClientRect();const mxp=(e.clientX-r.left)*W/r.width;let b=all[0];for(const p of all)if(Math.abs(X(p.t)-mxp)<Math.abs(X(b.t)-mxp))b=p;cross.setAttribute('x1',X(b.t));cross.setAttribute('x2',X(b.t));cross.setAttribute('opacity',1);show(e,b.d+'  '+fmt(b.n))};hit.onmouseleave=()=>{cross.setAttribute('opacity',0);hide()}}
+function two(m){const p=m.split('_');return p.slice(0,3).join('_')+'_<br>'+p.slice(3).join('_')}
+function fmtDay(d){const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const x=new Date(d+'T00:00:00Z');return MN[x.getUTCMonth()]+' '+x.getUTCDate()}
+function fmtLong(d){const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];const x=new Date(d+'T00:00:00Z');return MN[x.getUTCMonth()]+' '+x.getUTCDate()+', '+x.getUTCFullYear()}
+let sortK='d',sortDir=-1;
+function stTxt(x){return x.s?'Resolved '+x.d:'Undecided'}
+function tbl(){const key={m:x=>x.m,s:x=>x.s?'1'+x.d:'0',b:x=>x.b,d:x=>x.s?x.d:''}[sortK];const rows=D.machines.slice().sort((a,b)=>{const A=key(a),B=key(b);return (A<B?-1:A>B?1:0)*sortDir});
+ const h=(k,t)=>'<th data-k="'+k+'" style="cursor:pointer">'+t+(sortK===k?(sortDir>0?' ↑':' ↓'):'')+'</th>';
+ document.getElementById('tbl').innerHTML='<table><tr>'+h('m','Machine')+h('s','Status')+h('b','Class')+'</tr>'+rows.map(x=>'<tr><td class="c">'+two(x.m)+'</td><td>'+(x.s?'Resolved<br>'+x.d:'Undecided')+'</td><td>'+x.b+'</td></tr>').join('')+'</table>';
+ document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortDir=-sortDir;else{sortK=k;sortDir=1}tbl()})}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;document.getElementById('hn').textContent=D.undecided;document.getElementById('upd').textContent='Last updated '+fmtLong(D.updated);draw();tbl()});
+</script></body></html>

@@ -1,0 +1,28 @@
+name: BB(6) tracker data
+
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build data.json
+        run: node math/bb6/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit
+        env:
+          GIT_AUTHOR_NAME: Alex Gu
+          GIT_AUTHOR_EMAIL: phoenix1203@uchicago.edu
+          GIT_COMMITTER_NAME: Alex Gu
+          GIT_COMMITTER_EMAIL: phoenix1203@uchicago.edu
+        run: |
+          git add math/bb6/data.json
+          git diff --cached --quiet || (git commit -m "Update BB(6) tracker data" && git push)
