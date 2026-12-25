@@ -1,5 +1,5 @@
 // Builds math/bb6/data.json for the BB(6) Live Tracker.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const UA = { 'User-Agent': 'bb6-live-tracker' };
@@ -135,6 +135,18 @@ async function resolvedSince(machines, since) {
   return when;
 }
 
+function fill(html, open, close, value) {
+  const a = html.indexOf(open);
+  if (a < 0) throw new Error('marker not found: ' + open);
+  const b = html.indexOf(close, a + open.length);
+  return html.slice(0, a + open.length) + value + html.slice(b);
+}
+function longDate(d) {
+  const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const x = new Date(d + 'T00:00:00Z');
+  return M[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear();
+}
+
 const lists = await holdoutLists();
 const latest = [...lists].reverse().find(r => r.url);
 if (!latest) throw new Error('no BB(6) holdout list file found');
@@ -154,4 +166,13 @@ const data = {
 data.undecided = data.machines.filter(x => !x.s).length;
 data.derived = { d: today, n: data.undecided };
 await writeFile(OUT, JSON.stringify(data) + '\n');
+const PAGE = new URL('./index.html', import.meta.url);
+let html = await readFile(PAGE, 'utf8');
+html = fill(html, '<span class="n" id="hn">', '</span>', String(data.undecided));
+html = fill(html, '<div class="upd" id="upd">', '</div>', 'Last updated ' + longDate(data.updated));
+await writeFile(PAGE, html);
+const MAP = new URL('../../sitemap.xml', import.meta.url);
+let map = await readFile(MAP, 'utf8');
+map = fill(map, '<loc>https://fireflysentinel.github.io/math/bb6/</loc><lastmod>', '</lastmod>', data.updated);
+await writeFile(MAP, map);
 console.log('list', latest.d, latest.n, 'resolved', machines.length - data.undecided, 'undecided', data.undecided);
