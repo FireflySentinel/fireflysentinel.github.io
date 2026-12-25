@@ -84,6 +84,19 @@ async function deepmindClasses() {
   return cls;
 }
 
+async function deepmindDefs() {
+  const md = await ghRaw(CRYPTIDS, 'BusyBeaver/BB6/Accelerations/README.md', 'main');
+  const defs = {};
+  for (const line of md.split('\n')) {
+    if (!line.startsWith('| [`')) continue;
+    const cells = line.split('|').map(x => x.trim());
+    const dir = cells[1].slice(cells[1].indexOf('[`') + 2, cells[1].indexOf('/`]'));
+    const def = cells[2].split(' (`')[0].split('`').join('').trim();
+    if (dir && def) defs[CLASS_NAMES[dir] || dir.split('Reduction').join('')] = def;
+  }
+  return defs;
+}
+
 async function resolvedSince(machines, since) {
   const when = {};
   const iso = since + 'T00:00:00Z';
@@ -136,6 +149,7 @@ const data = {
   order: ORDER.concat(['Unclassified']),
   machines: machines.map(m => ({ m, s: when[m] ? 1 : 0, b: cls[m] || 'Unclassified', d: when[m] || null })),
   tl: lists.map(r => ({ d: r.d, n: r.n })),
+  defs: await deepmindDefs(),
 };
 data.undecided = data.machines.filter(x => !x.s).length;
 data.derived = { d: today, n: data.undecided };
